@@ -5,8 +5,8 @@ import './style.css';
 
 const products=[
  {name:'Carnet personnalisé',type:'Papeterie créative',price:'12 000',img:'photo-1517842645767-c639042777db',desc:'Un carnet unique pour vos belles idées.'},
- {name:'Marque-page illustré',type:'Petites attentions',price:'2 500',img:'photo-1544716278-ca5e3f4abd8c',desc:'Une touche de poésie à chaque page.'},
- {name:'Stickers sur mesure',type:'Création personnalisée',price:'3 500',img:'photo-1513364776144-60967b0f800f',desc:'Vos idées prennent vie en couleurs.'}
+ {name:'Bloc-notes',type:'Papeterie créative',price:'8 500',img:'photo-1544716278-ca5e3f4abd8c',desc:'Un indispensable élégant pour vos idées.'},
+ {name:'Porte-clés personnalisé',type:'Petites attentions',price:'3 200',img:'photo-1513364776144-60967b0f800f',desc:'Un petit cadeau qui vous accompagne.'}
 ];
 const services=[['01','Identité visuelle','Logos & supports de marque'],['02','Événements','Décoration & papeterie festive'],['03','Objets personnalisés','Carnets, stickers & cadeaux']];
 function App(){const [cart,setCart]=React.useState(0),[menu,setMenu]=React.useState(false),[toast,setToast]=React.useState('');const add=n=>{setCart(x=>x+1);setToast(`${n} ajouté au panier`);setTimeout(()=>setToast(''),2400)};return <><header className="header"><a className="brand" href="#accueil"><span className="brand-mark">✦</span><span>Psalm 23 <i>Inspire</i></span></a><button className="mobile-toggle" onClick={()=>setMenu(!menu)} aria-label="Ouvrir le menu">{menu?<X/>:<Menu/>}</button><nav className={menu?'nav open':'nav'}>{[['Accueil','#accueil'],['À propos','#apropos'],['Services','#services'],['Boutique','#boutique'],['Galerie','#galerie'],['Contact','#contact']].map(([n,h])=><a key={n} href={h} onClick={()=>setMenu(false)}>{n}</a>)}</nav><button className="cart" onClick={()=>document.getElementById('boutique').scrollIntoView({behavior:'smooth'})} aria-label={`${cart} article(s) dans le panier`}><ShoppingBag size={18}/><span>Panier</span><b>{cart}</b></button></header>
