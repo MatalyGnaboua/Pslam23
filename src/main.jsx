@@ -1,20 +1,13 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, NavLink, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Link, NavLink, Outlet, Route, Routes, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, Heart, Instagram, Mail, MapPin, Menu, MessageCircle, Minus, Phone, Plus, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { serviceCategories, services } from './servicesData';
 import './style.css';
 
 const navItems = [
   ['Accueil', '/'], ['À propos', '/a-propos'], ['Services', '/services'], ['Boutique', '/boutique'],
   ['Galerie', '/galerie'], ['Témoignages', '/témoignages'], ['Contact', '/contact'], ['Espace client', '/espace-client'],
-];
-const services = [
-  { category: 'IDENTITÉ VISUELLE', title: 'Créations de logos', image: 'photo-1513364776144-60967b0f800f', description: 'Une identité singulière pour faire rayonner votre marque.' },
-  { category: 'ÉVÈNEMENTS', title: 'Décoration évènement', image: 'photo-1511795409834-ef04bbd61622', description: 'Des détails personnalisés pour célébrer vos plus beaux moments.', options: ['Décoration anniversaire — 25 000 XOF', 'Décoration mariage — 35 000 XOF', 'Décoration baptême — 30 000 XOF'] },
-  { category: 'PAPETERIE', title: 'Confection de carnet', image: 'photo-1517842645767-c639042777db', description: 'Des carnets illustrés et confectionnés selon vos envies.' },
-  { category: 'LECTURE', title: 'Marque-page', image: 'photo-1544716278-ca5e3f4abd8c', description: 'Une petite création à glisser dans votre livre préféré.' },
-  { category: 'SOUVENIRS', title: 'Cadre photo', image: 'photo-1513519245088-0e12902e5a38', description: 'Un souvenir précieux mis en valeur avec soin.' },
-  { category: 'PERSONNALISATION', title: 'Stickers', image: 'photo-1561070791-2526d30994b5', description: 'Des stickers personnalisés pour vos idées et vos emballages.' },
 ];
 const products = [
   { name: 'Carnet personnalisé', category: 'Papeterie', price: 12000, image: 'photo-1517842645767-c639042777db', description: 'Un carnet unique, imaginé à votre image.' },
@@ -48,8 +41,8 @@ function PageBanner({ eyebrow, title, description }) {
 
 function HomePage() {
   return <>
-    <section className="home-hero"><div className="hero-copy"><p className="eyebrow">CRÉATIVITÉ · IMPRESSION · PERSONNALISATION</p><h1>Votre créativité,<br/>notre passion.</h1><p className="hero-lead">Des créations graphiques élégantes et des objets personnalisés qui valorisent votre image et vos événements.</p><div className="hero-actions"><Link className="button button-solid" to="/services">Découvrir nos services</Link><Link className="button button-outline" to="/boutique">Commander maintenant</Link></div><div className="hero-tags"><span>Affiches</span><span>Logos</span><span>Photographie</span><span>Personnalisation</span></div></div><div className="hero-visual"><img src={imageUrl('photo-1521737711867-e3b97375f902', 1100)} alt="Une équipe créative échange autour d’un projet"/><span>DES IDÉES QUI PRENNENT VIE À ABIDJAN</span></div></section>
-    <section className="home-services"><p className="eyebrow">NOS SERVICES</p><h2>Des solutions complètes pour votre image et vos projets.</h2><div className="home-service-grid">{[['Création graphique','Affiches, flyers, logos et supports de communication sur mesure.'],['Photographie professionnelle','Photos de marque, shootings et couvertures d’événements.'],['Impression & personnalisation','Objets personnalisés et créations uniques.']].map(([title,desc])=><article className="home-service-card" key={title}><h3>{title}</h3><p>{desc}</p></article>)}</div><Link className="underlined-link" to="/services">Voir tous nos services <ArrowRight size={16}/></Link></section>
+    <section className="home-hero"><div className="hero-copy"><p className="eyebrow">CRÉATIVITÉ · IMPRESSION · PERSONNALISATION</p><h1>Votre créativité,<br/>notre passion.</h1><p className="hero-lead">Des créations graphiques élégantes et des objets personnalisés qui valorisent votre image et vos événements.</p><div className="hero-actions"><Link className="button button-solid" to="/services">Découvrir nos services</Link><Link className="button button-outline" to="/boutique">Commander maintenant</Link></div><div className="service-marquee" aria-label="Catégories de services"><div className="marquee-track">{[0,1].map((copy) => <div className="marquee-group" key={copy} aria-hidden={copy === 1}>{serviceCategories.map((category) => <Link className="hero-tag" key={category} to={`/services?category=${encodeURIComponent(category)}`} tabIndex={copy === 1 ? -1 : 0}>{category}</Link>)}</div>)}</div></div></div><div className="hero-visual"><img src={imageUrl('photo-1521737711867-e3b97375f902', 1100)} alt="Une équipe créative échange autour d’un projet"/><span>DES IDÉES QUI PRENNENT VIE À ABIDJAN</span></div></section>
+    <section className="home-services"><p className="eyebrow">NOS SERVICES</p><h2>Des solutions complètes pour votre image et vos projets.</h2><div className="home-service-grid">{services.slice(0,3).map(({title,category,image})=><article className="home-service-card" key={title}><img src={imageUrl(image,480)} alt=""/><span className="eyebrow">{category}</span><h3>{title}</h3><p>Une création personnalisée, imaginée avec soin pour votre projet.</p></article>)}</div><Link className="underlined-link" to="/services">Voir tous nos services <ArrowRight size={16}/></Link></section>
     <section className="home-gallery"><p className="eyebrow">QUELQUES RÉALISATIONS</p><h2>Des projets élégants, modernes et impactants.</h2><div className="home-project-grid">{services.slice(0,3).map((item)=><article key={item.title}><img src={imageUrl(item.image, 800)} alt={item.title}/><h3>{item.title}</h3><p>{item.category}</p></article>)}</div><Link className="underlined-link" to="/galerie">Parcourir la galerie <ArrowRight size={16}/></Link></section>
     <StatsSection/>
     <CallToAction/>
@@ -62,14 +55,10 @@ function AboutPage() {
 
 function ServicesPage({ onAdd }) {
   const [selected, setSelected] = React.useState(null);
-  const [option, setOption] = React.useState('');
-  const navigate = useNavigate();
-  const orderService = () => {
-    if (selected.options?.length && option) onAdd({ name: option.split(' — ')[0], price: Number(option.match(/[\d ]+(?= XOF)/)?.[0].replaceAll(' ', '') || 0) });
-    else { navigate('/contact'); }
-    setSelected(null); setOption('');
-  };
-  return <><PageBanner eyebrow="NOS SERVICES" title="Choisissez une création, puis sélectionnez le produit exact."/><section className="service-page-grid">{services.map((service) => <article className="service-product-card" key={service.title}><img src={imageUrl(service.image, 850)} alt={service.title}/><div className="service-card-body"><p className="eyebrow">{service.category}</p><h2>{service.title}</h2><button className="pill-button" onClick={() => { setSelected(service); setOption(service.options?.[0] || ''); }}>Commander</button></div></article>)}</section>{selected && <div className="modal-backdrop" onClick={() => setSelected(null)}><section className="service-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelected(null)} aria-label="Fermer"><X size={20}/></button><p className="eyebrow">CHOIX DU PRODUIT</p><h2 id="modal-title">{selected.title}</h2><p>{selected.description}</p>{selected.options?.length ? <label className="field-label">Sélectionnez une formule<select value={option} onChange={(event) => setOption(event.target.value)}>{selected.options.map((choice) => <option key={choice}>{choice}</option>)}</select></label> : <p className="quote-note">Cette création est personnalisée selon votre projet. Contactez-nous pour recevoir un devis.</p>}<button className="button button-solid modal-action" onClick={orderService}>{selected.options?.length ? 'Ajouter au panier' : 'Demander un devis'} <ArrowRight size={16}/></button></section></div>}</>;
+  const [searchParams] = useSearchParams();
+  const activeCategory = searchParams.get('category');
+  const visibleServices = activeCategory ? services.filter((service) => service.category === activeCategory) : services;
+  return <><PageBanner eyebrow="NOS SERVICES" title="Choisissez une création, puis sélectionnez le produit exact."/><section className="service-page-grid">{visibleServices.map((service) => <article className="service-product-card" key={service.title}><img src={imageUrl(service.image, 850)} alt={service.title}/><div className="service-card-body"><p className="eyebrow">{service.category}</p><h2>{service.title}</h2><button className="pill-button" onClick={() => setSelected(service)}>Commander</button></div></article>)}</section>{selected && <div className="modal-backdrop" onClick={() => setSelected(null)}><section className="service-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelected(null)} aria-label="Fermer"><X size={20}/></button><p className="eyebrow">CHOIX DU PRODUIT</p><h2 id="modal-title">{selected.title}</h2><div className="variant-grid">{selected.products.map((product) => <article className="variant-card" key={product.name}><img src={imageUrl(product.image, 420)} alt={product.name}/><div className="variant-body"><h3>{product.name}</h3><strong>{formatPrice(product.price)} XOF</strong><button className="variant-add" onClick={() => onAdd(product)}>Ajouter au panier</button></div></article>)}</div></section></div>}</>;
 }
 
 function ShopPage({ cart, onAdd, onQuantity }) {
@@ -81,9 +70,8 @@ function ShopPage({ cart, onAdd, onQuantity }) {
 
 function GalleryPage() {
   const [category, setCategory] = React.useState('Tout');
-  const categories = ['Tout', 'Identité visuelle', 'Événements', 'Papeterie', 'Personnalisation'];
-  const categoryMap = { 'Identité visuelle': ['IDENTITÉ VISUELLE'], 'Événements': ['ÉVÈNEMENTS'], 'Papeterie': ['PAPETERIE', 'LECTURE'], 'Personnalisation': ['PERSONNALISATION'] };
-  const filtered = category === 'Tout' ? services : services.filter((item) => categoryMap[category]?.includes(item.category));
+  const categories = ['Tout', ...serviceCategories];
+  const filtered = category === 'Tout' ? services : services.filter((item) => item.category === category);
   return <><PageBanner eyebrow="GALERIE" title="Quelques créations de l’atelier." description="Un aperçu des univers et des pièces que nous réalisons."/><div className="filter-row">{categories.map((item) => <button className={category === item ? 'filter active' : 'filter'} key={item} onClick={() => setCategory(item)}>{item}</button>)}</div><section className="gallery-page-grid">{filtered.map((item) => <article key={item.title}><img src={imageUrl(item.image, 900)} alt={item.title}/><p className="eyebrow">{item.category}</p><h2>{item.title}</h2></article>)}</section></>;
 }
 
