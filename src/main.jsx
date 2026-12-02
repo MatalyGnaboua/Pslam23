@@ -1,20 +1,81 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { ShoppingBag, Menu, ArrowUpRight, Instagram, MessageCircle, Heart, Sparkles, X } from 'lucide-react';
+import { ShoppingBag, Menu, ArrowUpRight, Instagram, MessageCircle, Heart, X } from 'lucide-react';
 import './style.css';
 
-const products=[
- {name:'Carnet personnalisé',type:'Papeterie créative',price:'12 000',img:'photo-1517842645767-c639042777db',desc:'Un carnet unique pour vos belles idées.'},
- {name:'Bloc-notes',type:'Papeterie créative',price:'8 500',img:'photo-1544716278-ca5e3f4abd8c',desc:'Un indispensable élégant pour vos idées.'},
- {name:'Porte-clés personnalisé',type:'Petites attentions',price:'3 200',img:'photo-1513364776144-60967b0f800f',desc:'Un petit cadeau qui vous accompagne.'}
+const projects = [
+  { title: 'Carnets personnalisés', kind: 'Papeterie', image: 'photo-1517842645767-c639042777db' },
+  { title: 'Créations pour vos événements', kind: 'Événementiel', image: 'photo-1511795409834-ef04bbd61622' },
+  { title: 'Petites attentions sur mesure', kind: 'Personnalisation', image: 'photo-1513364776144-60967b0f800f' },
 ];
-const services=[['01','Identité visuelle','Logos & supports de marque'],['02','Événements','Décoration & papeterie festive'],['03','Objets personnalisés','Carnets, stickers & cadeaux']];
-function App(){const [cart,setCart]=React.useState(0),[menu,setMenu]=React.useState(false),[toast,setToast]=React.useState('');const add=n=>{setCart(x=>x+1);setToast(`${n} ajouté au panier`);setTimeout(()=>setToast(''),2400)};return <><header className="header"><a className="brand" href="#accueil"><span className="brand-mark">✦</span><span>Psalm 23 <i>Inspire</i></span></a><button className="mobile-toggle" onClick={()=>setMenu(!menu)} aria-label="Ouvrir le menu">{menu?<X/>:<Menu/>}</button><nav className={menu?'nav open':'nav'}>{[['Accueil','#accueil'],['À propos','#apropos'],['Services','#services'],['Boutique','#boutique'],['Galerie','#galerie'],['Contact','#contact']].map(([n,h])=><a key={n} href={h} onClick={()=>setMenu(false)}>{n}</a>)}</nav><button className="cart" onClick={()=>document.getElementById('boutique').scrollIntoView({behavior:'smooth'})} aria-label={`${cart} article(s) dans le panier`}><ShoppingBag size={18}/><span>Panier</span><b>{cart}</b></button></header>
-<main><section className="hero" id="accueil"><div className="hero-copy"><p className="eyebrow"><Sparkles size={14}/> ATELIER CRÉATIF · ABIDJAN</p><h1>Vos idées méritent<br/><em>de rayonner.</em></h1><p className="intro">Créations graphiques et objets personnalisés, imaginés avec soin pour raconter votre histoire.</p><div className="actions"><a className="button dark" href="#services">Découvrir l’atelier <ArrowUpRight size={17}/></a><a className="button outline" href="#boutique">La boutique</a></div><div className="signature">Votre créativité, notre passion.</div></div><div className="hero-art"><div className="art-frame"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1100&q=85" alt="Composition d'atelier créatif et papeterie colorée"/><div className="art-caption"><span>FAIT AVEC LE CŒUR</span><b>Une idée. Une création. Votre histoire.</b></div></div><div className="roundel">CRÉER<br/>AVEC<br/>AMOUR</div></div><div className="hero-bottom"><span>DES IDÉES QUI PRENNENT FORME</span><span>COCODY · ABIDJAN, CÔTE D’IVOIRE</span></div></section>
-<section className="intro-section" id="apropos"><div className="section-label">BIENVENUE CHEZ PSALM 23 INSPIRE</div><div className="intro-grid"><h2>La créativité<br/>au service de <em>vos moments.</em></h2><p>De votre identité visuelle aux petits cadeaux qui touchent, nous donnons vie à des créations singulières, pensées pour vous et confectionnées à Abidjan.</p></div></section>
-<section className="services" id="services"><div className="section-head"><div><div className="section-label">CE QUE NOUS IMAGINONS</div><h2>Un atelier, mille <em>possibilités.</em></h2></div><a href="#contact" className="text-link">Parlons de votre projet <ArrowUpRight size={16}/></a></div><div className="service-grid">{services.map(([num,title,sub])=><article className="service" key={num}><span className="service-num">{num}</span><div><h3>{title}</h3><p>{sub}</p></div><ArrowUpRight className="service-arrow" size={20}/></article>)}</div></section>
-<section className="shop" id="boutique"><div className="shop-heading"><div><div className="section-label">LA SÉLECTION DE L’ATELIER</div><h2>De jolies choses,<br/><em>à offrir ou garder.</em></h2></div><p>Des créations prêtes à commander, avec cette petite touche qui les rend uniques.</p></div><div className="product-grid">{products.map((p,i)=><article className="product" key={p.name}><div className={'product-photo photo-'+i}><img src={`https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=850&q=82`} alt={p.name}/><button className="heart" aria-label={`Ajouter ${p.name} aux favoris`}><Heart size={17}/></button><span className="photo-index">0{i+1} / 03</span></div><div className="product-info"><span className="product-type">{p.type}</span><div className="product-title"><h3>{p.name}</h3><b>{p.price} <small>FCFA</small></b></div><p>{p.desc}</p><button className="add" onClick={()=>add(p.name)}>Ajouter au panier <span>+</span></button></div></article>)}</div></section>
-<section className="quote" id="galerie"><div className="quote-mark">“</div><blockquote>Chaque création porte un peu de vous,<br/>et beaucoup de <em>cœur.</em></blockquote><a href="#contact">Découvrir notre univers <ArrowUpRight size={16}/></a><div className="quote-flower">✳</div></section>
-<section className="contact" id="contact"><div><div className="section-label">ON COMMENCE QUAND ?</div><h2>Parlons de votre<br/><em>prochaine idée.</em></h2></div><div className="contact-side"><p>Un cadeau à préparer, un événement à embellir ou une marque à faire rayonner ? Nous serons ravis d’en discuter.</p><a className="button cream" href="https://wa.me/2250767140094" target="_blank" rel="noreferrer"><MessageCircle size={17}/> Écrivez-nous sur WhatsApp</a><span>ABIDJAN, CÔTE D’IVOIRE · +225 07 67 14 09 4</span></div></section></main><footer><a className="brand footer-brand" href="#accueil"><span className="brand-mark">✦</span><span>Psalm 23 <i>Inspire</i></span></a><span>Votre créativité, notre passion.</span><a href="https://instagram.com" aria-label="Instagram"><Instagram size={18}/></a><small>© 2026 Psalm 23 Inspire</small></footer>{toast&&<div className="toast"><ShoppingBag size={17}/>{toast}</div>}</>};
-
+const services = [
+  ['Création graphique', 'Logos, affiches et supports de communication.'],
+  ['Photographie professionnelle', 'Photos de marque, shootings et événements.'],
+  ['Impression & personnalisation', 'Objets et supports uniques, imaginés pour vous.'],
+];
+function App() {
+  const [cart, setCart] = React.useState(0);
+  const [menu, setMenu] = React.useState(false);
+  const [toast, setToast] = React.useState('');
+  const addToCart = (name) => {
+    setCart((count) => count + 1);
+    setToast(`${name} ajouté au panier`);
+    window.setTimeout(() => setToast(''), 2400);
+  };
+  const navItems = [
+    ['Accueil', '#accueil'], ['À propos', '#apropos'], ['Services', '#services'],
+    ['Boutique', '#boutique'], ['Galerie', '#galerie'], ['Témoignages', '#temoignages'],
+    ['Contact', '#contact'], ['Espace client', '#contact'],
+  ];
+  return <>
+    <header className="header">
+      <a className="brand" href="#accueil" aria-label="Ps23Inspire, accueil"><span className="brand-mark">P</span><span>Ps23Inspire</span></a>
+      <button className="mobile-toggle" onClick={() => setMenu(!menu)} aria-label={menu ? 'Fermer le menu' : 'Ouvrir le menu'}>{menu ? <X/> : <Menu/>}</button>
+      <nav className={menu ? 'nav open' : 'nav'} aria-label="Navigation principale">
+        {navItems.map(([label, href], index) => <a className={index === 0 ? 'active' : ''} key={label} href={href} onClick={() => setMenu(false)}>{label}</a>)}
+      </nav>
+      <button className="cart" onClick={() => document.getElementById('boutique').scrollIntoView({ behavior: 'smooth' })} aria-label={`Voir le panier, ${cart} article(s)`}>
+        <ShoppingBag size={18}/><span>Panier</span><b>{cart}</b>
+      </button>
+    </header>
+    <main>
+      <section className="hero" id="accueil">
+        <div className="hero-copy">
+          <p className="eyebrow">CRÉATIVITÉ · IMPRESSION · PERSONNALISATION</p>
+          <h1>Votre créativité,<br/>notre passion.</h1>
+          <p className="intro">Des créations graphiques élégantes et des objets personnalisés qui valorisent votre image et vos événements.</p>
+          <div className="actions">
+            <a className="button primary" href="#services">Découvrir nos services</a>
+            <a className="button secondary" href="#boutique">Commander maintenant</a>
+          </div>
+          <div className="tags"><span>Affiches</span><span>Logos</span><span>Photographie</span><span>Personnalisation</span></div>
+        </div>
+        <div className="hero-art"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85" alt="Une équipe créative échange autour d’un projet"/><span className="hero-note">VOS IDÉES, NOTRE SAVOIR-FAIRE</span></div>
+      </section>
+      <section className="services section-pink" id="services">
+        <div className="section-label">NOS SERVICES</div>
+        <h2>Des solutions complètes pour votre image et vos projets.</h2>
+        <div className="service-grid">{services.map(([title, detail]) => <article className="service-card" key={title}><h3>{title}</h3><p>{detail}</p><a href="#contact" aria-label={`En savoir plus sur ${title}`}>Découvrir <ArrowUpRight size={16}/></a></article>)}</div>
+      </section>
+      <section className="gallery" id="galerie">
+        <div className="section-label">QUELQUES RÉALISATIONS</div>
+        <h2>Des projets élégants, modernes et impactants.</h2>
+        <div className="project-grid">{projects.map((project, index) => <article className="project-card" key={project.title}>
+          <div className="project-image"><img src={`https://images.unsplash.com/${project.image}?auto=format&fit=crop&w=900&q=82`} alt={project.title}/><span>0{index + 1}</span></div>
+          <div className="project-copy"><span>{project.kind}</span><h3>{project.title}</h3><button className="add" onClick={() => addToCart(project.title)}>Ajouter au panier <ShoppingBag size={16}/></button></div>
+        </article>)}</div>
+      </section>
+      <section className="stats" id="apropos">
+        <div className="section-label">POURQUOI NOUS CHOISIR</div>
+        <h2>Une expertise complète au service de votre image.</h2>
+        <div className="stats-grid"><article><b>250+</b><span>Projets livrés</span></article><article><b>98%</b><span>Satisfaction client</span></article><article><b>24h</b><span>Réponse moyenne</span></article><article><b>100%</b><span>Créations sur mesure</span></article></div>
+      </section>
+      <section className="cta" id="temoignages"><div><span>PRÊT À CRÉER VOTRE PROCHAIN IMPACT ?</span><h2>Faisons de votre projet une réussite visuelle.</h2></div><a href="#contact">Nous contacter <ArrowUpRight size={18}/></a></section>
+      <section className="contact" id="contact"><div><div className="section-label">ON COMMENCE QUAND ?</div><h2>Parlons de votre<br/>prochaine idée.</h2></div><div className="contact-side"><p>Un cadeau à préparer, un événement à embellir ou une marque à faire rayonner ? Nous serons ravis d’en discuter.</p><a className="button primary" href="https://wa.me/2250767140094" target="_blank" rel="noreferrer"><MessageCircle size={17}/> Écrivez-nous sur WhatsApp</a><span>ABIDJAN, CÔTE D’IVOIRE · +225 07 67 14 09 4</span></div></section>
+    </main>
+    <footer><a className="brand footer-brand" href="#accueil"><span className="brand-mark">P</span><span>Ps23Inspire</span></a><span>Votre créativité, notre passion.</span><a href="https://instagram.com" aria-label="Instagram"><Instagram size={18}/></a><small>© 2026 Ps23Inspire</small></footer>
+    {toast && <div className="toast" role="status"><ShoppingBag size={17}/>{toast}</div>}
+  </>;
+}
 createRoot(document.getElementById('root')).render(<App/>);
+
