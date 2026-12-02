@@ -20,3 +20,4 @@ Pour appliquer les migrations Supabase automatiquement, ajouter les secrets GitH
 Dans Vercel, définir `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` pour les déploiements. L'URL du projet est `https://ccgtcxludnhzfsawrfvh.supabase.co`. Utiliser la clé publishable/anon ; ne jamais exposer la clé `service_role`.
 
 La boutique et les boutons d'ajout au panier sont actuellement une maquette fonctionnelle côté navigateur. Authentification, paiements, suivi de commande et stockage des produits restent à intégrer avant la mise en vente.
+
